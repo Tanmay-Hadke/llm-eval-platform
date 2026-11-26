@@ -1,0 +1,8 @@
+{
+  "seed": 42,
+  "hashes": {
+    "train": "a7dacece1ec4",
+    "val": "59def57ea4e1",
+    "test": "a76e5dcd870a"
+  }
+}

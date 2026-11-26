@@ -1,0 +1,52 @@
+defaults:
+  split: val
+  judge_model: openai/gpt-oss-120b
+  n_runs: 1
+
+experiments:
+  baseline_zeroshot:
+    model: openai/gpt-oss-20b
+    temperature: 0.0
+    few_shot_k: 0
+    prompt_version: prompt_a
+    system_prompt: >
+      Answer the question using ONLY the provided context.
+      Respond in JSON: {"answer": "...", "label": "BILLING|TECHNICAL|SALES"}
+
+  fewshot_3:
+    model: openai/gpt-oss-20b
+    temperature: 0.0
+    few_shot_k: 3
+    prompt_version: prompt_a
+    system_prompt: >
+      Answer the question using ONLY the provided context.
+      Respond in JSON: {"answer": "...", "label": "BILLING|TECHNICAL|SALES"}
+
+  temp_high_variance:
+    model: openai/gpt-oss-20b
+    temperature: 0.9
+    few_shot_k: 0
+    n_runs: 5
+    prompt_version: prompt_a
+    system_prompt: >
+      Answer the question using ONLY the provided context.
+      Respond in JSON: {"answer": "...", "label": "BILLING|TECHNICAL|SALES"}
+
+  large_model:
+    model: openai/gpt-oss-120b
+    temperature: 0.0
+    few_shot_k: 0
+    prompt_version: prompt_a
+    system_prompt: >
+      Answer the question using ONLY the provided context.
+      Respond in JSON: {"answer": "...", "label": "BILLING|TECHNICAL|SALES"}
+
+  prompt_b_strict:
+    model: openai/gpt-oss-20b
+    temperature: 0.0
+    few_shot_k: 0
+    prompt_version: prompt_b
+    system_prompt: >
+      You are a precise support assistant. Cite exact numbers and policies from the context.
+      If the context does not contain the answer, say "Not stated in context."
+      Respond in JSON: {"answer": "...", "label": "BILLING|TECHNICAL|SALES"}

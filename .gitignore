@@ -1,0 +1,19 @@
+# Secrets & Environment
+.env
+.venv/
+venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# MLflow & local DB artifacts
+mlruns/
+*.db
+*.sqlite
+
+# OS & Editor files
+.DS_Store
+.vscode/
+.idea/
